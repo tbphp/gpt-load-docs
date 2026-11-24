@@ -283,7 +283,6 @@
   "开启后， {{0}} 。 三个参数：": "When enabled, {{0}}. It has three parameters:",
   "看到原因码后，用 {{0}} 改条件再试一次，能快速确认修改是否生效—— 不需要真的发一个请求。": "After receiving a reason code, adjust the conditions in {{0}} and retry the check to verify the change without sending a real request.",
   "看监控页的数据完整度那一块。 {{0}} 说明有模型缺价格，补上即可； {{1}} 说明上游没返回用量， 试试开启用量选项注入，见 {{2}} 。": "Check Data Completeness on the Monitoring page. {{0}} means one or more models lack pricing data; {{1}} means upstream usage is missing. Try Usage Options Injection; see {{2}}.",
-  "可以在转发前修改发往上游的请求头，支持 {{0}} 和 {{1}} 两类动作。配置分全局与分组两级。": "You can modify request headers sent to the upstream before forwarding; supported actions are {{0}} and {{1}}. Configuration is split between global and Group levels.",
   "客户端用的协议，和上游渠道支持的协议 {{0}} 。 比如你用 Claude Code（Anthropic 协议）请求一个 OpenAI 渠道的模型—— 网关会把请求转成 OpenAI 格式发出去，再把响应转回 Anthropic 格式。": "The client protocol and upstream channel protocol {{0}}. For example, when Claude Code uses Anthropic Messages with an OpenAI channel, the gateway converts the request to OpenAI format and the response back to Anthropic format.",
   "冷却和拉黑的触发条件、恢复方式见 {{0}} 。": "See {{0}} for cooldown and blacklisting triggers and recovery behavior.",
   "连接池大小可以调，见 {{0}} 。": "Connection-pool size is configurable; see {{0}}.",
@@ -554,7 +553,7 @@
   "{{0}} （全部六个订阅渠道）——上传或粘贴对应渠道的凭据 JSON， 不需要在这台机器上完成本地回调": "{{0}} (all six subscription channels) — Upload or paste credential JSON for the channel; no local callback is required on this machine.",
   "走本地回调的四个渠道，端口是 {{0}} ，不能自定义：": "The four local-callback channels use ports {{0}}; they cannot be customized:",
   "Docker Compose 默认发布 Codex、Claude、Antigravity 的三个回调端口，和主服务一样 {{0}} ：": "Docker Compose publishes the three callback ports for Codex, Claude, and Antigravity by default and, like the main service, {{0}}:",
-  "{{0}} ——从内置的 37 个上游里选一个，决定请求最终发到哪": "{{0}} — choose one of the 37 built-in upstreams to determine where requests are sent.",
+  "{{0}} ——从内置的 40 个上游里选一个，决定请求最终发到哪": "{{0}} — choose one of the 40 built-in upstreams to determine where requests are sent.",
   "{{0}} ——走 OAuth 授权，用于 Codex、Claude、Antigravity、Grok、Muse Code、Devin 这类按订阅计费的账号": "{{0}} — Use authorization for subscription accounts such as Codex, Claude, Antigravity, Grok, Muse Code, and Devin.",
   "Codex、Claude、Antigravity、Grok、Muse Code、Devin 这类账号走的是 OAuth 授权而不是填密钥， 配置方式有额外的注意事项（尤其是回调端口和远程部署），见 {{0}} 。": "Accounts such as Codex, Claude, Antigravity, Grok, Muse Code, and Devin use authorization instead of pasted API keys. See {{0}} for setup details, especially callback ports and remote deployment."
 }

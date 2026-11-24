@@ -107,10 +107,7 @@ export default async function ProxyHeaders({ params }: LocalizedPageProps) {
       </p>
 
       <Heading id="headers">上游请求头规则</Heading>
-      <p>
-        可以在转发前修改发往上游的请求头，支持<strong>添加</strong>和
-        <strong>删除</strong>两类动作。配置分全局与分组两级。
-      </p>
+      <p>上游请求头支持设置、移除和兜底。分组默认继承系统规则；启用分组覆盖时，整套分组规则替代系统规则。</p>
       <p>典型用途：</p>
       <ul>
         <li>
@@ -121,8 +118,7 @@ export default async function ProxyHeaders({ params }: LocalizedPageProps) {
           有些客户端会附带自己的追踪头，上游可能不接受
         </li>
       </ul>
-      <p>普通渠道先应用全局和分组请求头规则，再保留最终非空的 User-Agent；仅在缺失、被删除或全是空白时使用 UPSTREAM_USER_AGENT_FALLBACK。该变量留空时默认 GPT-Load/&lt;version&gt;，不改变订阅渠道身份。</p>
-      <p>例如设置 UPSTREAM_USER_AGENT_FALLBACK=Go-http-client/1.1，修改后重启进程或重建容器。示例值是固定字符串，不会随 HTTP/1.1、HTTP/2 自动变化；若要覆盖客户端的非空 UA，仍需使用请求头规则。</p>
+      <p>兜底在设置和移除之后生效。若同名请求头已有任一非空值，兜底会保留全部值。例如，将 User-Agent 的兜底值设为 Go-http-client/1.1，即可为缺少 UA 的请求、凭据探测和模型发现补上标识。</p>
       <Notice label="别动认证头" tone="amber">
         认证相关的头由网关自己管理——它需要按选中的凭据动态填充。
         用规则去改它会导致请求失败。

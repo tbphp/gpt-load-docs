@@ -62,6 +62,9 @@ const CORE_ROUTES: CoreRoute[] = [
   { channel: "OpenCode Go", credential: "API 密钥", chat: "N", responses: "N", anthropic: "N", gemini: "—" },
   { channel: "OpenCode Zen", credential: "API 密钥", chat: "N", responses: "N", anthropic: "N", gemini: "—" },
   { channel: "GPT-Load", credential: "AccessKey + 根地址", chat: "N", responses: "N", anthropic: "N", gemini: "N" },
+  { channel: "Modelflare", credential: "API 密钥", chat: "N", responses: "N", anthropic: "N", gemini: "N" },
+  { channel: "Modelink", credential: "API 密钥", chat: "N", responses: "N", anthropic: "N", gemini: "N" },
+  { channel: "Fenno.ai", credential: "API 密钥", chat: "N", responses: "N", anthropic: "N", gemini: "N" },
   { channel: "New API", credential: "API 密钥 + 根地址", chat: "N", responses: "N", anthropic: "N", gemini: "N" },
   { channel: "CLIProxyAPI", credential: "API 密钥 + 根地址", chat: "N", responses: "N", anthropic: "N", gemini: "N" },
   { channel: "Sub2API", credential: "API 密钥 + 根地址", chat: "N", responses: "N", anthropic: "N", gemini: "N" },
@@ -114,6 +117,9 @@ const OPERATIONS: OperationRoute[] = [
   { channel: "OpenCode Go", images: "—", embeddings: "—", anthropicCount: "—", geminiCount: "—", responsesCount: "—", responsesResources: "—", discovery: true, proxy: true },
   { channel: "OpenCode Zen", images: "—", embeddings: "—", anthropicCount: "—", geminiCount: "—", responsesCount: "—", responsesResources: "—", discovery: true, proxy: true },
   { channel: "GPT-Load", images: "N", embeddings: "N", anthropicCount: "N", geminiCount: "N", responsesCount: "N", responsesResources: "N", discovery: true, proxy: true },
+  { channel: "Modelflare", images: "N", embeddings: "—", anthropicCount: "—", geminiCount: "—", responsesCount: "—", responsesResources: "—", discovery: true, proxy: true },
+  { channel: "Modelink", images: "N", embeddings: "—", anthropicCount: "—", geminiCount: "—", responsesCount: "—", responsesResources: "—", discovery: true, proxy: true },
+  { channel: "Fenno.ai", images: "N", embeddings: "N", anthropicCount: "N", geminiCount: "—", responsesCount: "—", responsesResources: "—", discovery: true, proxy: true },
   { channel: "New API", images: "N", embeddings: "N", anthropicCount: "—", geminiCount: "—", responsesCount: "—", responsesResources: "N*", discovery: true, proxy: true },
   { channel: "CLIProxyAPI", images: "N", embeddings: "—", anthropicCount: "N", geminiCount: "N", responsesCount: "—", responsesResources: "N*", discovery: true, proxy: true },
   { channel: "Sub2API", images: "N", embeddings: "—", anthropicCount: "N", geminiCount: "N", responsesCount: "—", responsesResources: "N*", discovery: true, proxy: true },
@@ -210,6 +216,7 @@ export default async function SupportMatrix({ params }: LocalizedPageProps) {
         </table>
       </div>
       <p>Images 的 N 表示原生生成与编辑；C 表示 Gemini 与 Antigravity 仅支持单张、非流式、Base64 图片生成转换，不含编辑。Responses 资源接口包括查询、删除、取消、输入项、压缩及命名空间透传。</p>
+      <p>Modelink 和 Fenno.ai 的 Responses 仅支持无状态创建。两者都支持图片生成和编辑；Fenno.ai 还支持 OpenAI Embeddings 和 Anthropic Token 计数。实际可用的模型与接口取决于上游密钥权限。</p>
       <p>Responses 资源列的 N*：CLIProxyAPI 与 New API 支持 Compact 及 Responses 命名空间扩展透传，Sub2API 仅支持 Compact。三者均不支持响应查询、删除、取消、输入项或 Responses Input Tokens；GPT-Load 渠道支持这些操作。资源或扩展子路径的首段须为本网关记录、属于当前访问密钥的响应 ID；POST 创建、compact 与 input_tokens 不受此资源归属检查影响。扩展透传不保证上游实现该接口，上游的错误状态仍会原样返回。</p>
       <p>CLIProxyAPI、New API 与 GPT-Load 原生支持 POST /v1/alpha/search，访问密钥需允许 openai-responses 协议。模型映射与搜索载荷会传给上游，响应内容和状态保留；搜索不计作模型 token 用量。上游账号和服务是否允许搜索仍需自行确认。</p>
       <p>纯文本 Rerank 由 Cohere、SiliconFlow、OpenAI Compatible、New API、GPT-Load 原生支持，入口为 POST /v1/rerank；不支持流式或协议互转，访问密钥需允许 rerank 协议。</p>
@@ -235,7 +242,7 @@ export default async function SupportMatrix({ params }: LocalizedPageProps) {
             <tr>
               <td>Automated contract</td>
               <td>渠道声明、RouteMode、适配器能力与自动化测试一致</td>
-              <td>覆盖本页列出的 37 个渠道路由合同</td>
+              <td>覆盖本页列出的 40 个渠道路由合同</td>
             </tr>
             <tr>
               <td>Artifact smoke</td>
@@ -245,7 +252,7 @@ export default async function SupportMatrix({ params }: LocalizedPageProps) {
             <tr>
               <td>Live upstream verified</td>
               <td>指定版本、渠道、Operation 和模型使用真实凭据完成验证</td>
-              <td>当前没有集中发布、可逐项追溯的 37 渠道 Live E2E 记录</td>
+              <td>当前没有集中发布、可逐项追溯的 40 渠道 Live E2E 记录</td>
             </tr>
           </tbody>
         </table>

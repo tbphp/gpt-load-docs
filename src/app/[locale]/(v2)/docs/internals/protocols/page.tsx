@@ -134,6 +134,8 @@ export default async function Protocols({ params }: LocalizedPageProps) {
         这也是延迟最低、兼容性最好的路径。
       </p>
 
+      <p>在将 Responses 转为 OpenAI 兼容 Chat Completions 的路由上，可使用 custom 工具和 namespace，并用 tool_choice 限定工具。普通响应和流式响应都会还原客户端使用的工具名、命名空间和输入。</p>
+
       <Heading id="limit">不能转换的情况</Heading>
       <Notice label="它不是万能翻译器" tone="amber">
         每个渠道<b>声明自己能执行哪些协议与能力</b>。网关只在这些声明的能力之间转换，

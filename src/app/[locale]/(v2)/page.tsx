@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: LocalizedPageProps): Promise<
 /* 四个数字讲的是一组对比：接得多、装得轻、接入配置少。
    给两端上色把这层对比点出来，中间两个留墨色，避免一排全彩失去重点。 */
 const FACTS = [
-  { value: "37", tone: "blue" },
+  { value: "40", tone: "blue" },
   { value: "4" },
   { value: "1" },
   { value: "2", tone: "green" },
