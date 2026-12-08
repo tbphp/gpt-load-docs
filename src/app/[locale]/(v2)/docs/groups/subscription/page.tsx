@@ -92,6 +92,7 @@ export default async function Subscription({ params }: LocalizedPageProps) {
       <p>导入支持 CPA 兼容凭据（包括 Meta/Muse 与 Devin）、官方 Codex、官方 Claude Code 及 sub2api OAuth JSON，可上传多文件或账号数组；不支持 PAT，各渠道所需的授权字段必须完整。</p>
       <p>Claude 浏览器授权使用与原生 Claude Code 一致的权限集合，其中包含 org:create_api_key（Console API Key 创建权限）。</p>
       <p>订阅分组可设置自定义 HTTPS 上游根地址或路径前缀，代理需承接对应渠道的调用、模型发现与额度查询，不会隐式回退官方业务地址。OAuth 授权与 Token 刷新仍使用官方端点。</p>
+      <p>通过 Antigravity 用 Gemini 原生格式向 Claude 模型发送非流式请求时，如果响应返回 continuationToken，客户端需使用该令牌请求后续内容。</p>
 
       <Heading id="muse">Muse Code</Heading>
       <p>Muse Code 使用设备码授权，不需要回调端口；导入 CPA Meta/Muse 凭据时必须带有 DCA 令牌。授权或导入时会向官方端点兑换请求密钥并确认订阅有效，仅有 API Key 的文件不能代替该流程。</p>
@@ -253,6 +254,7 @@ export default async function Subscription({ params }: LocalizedPageProps) {
       </Figure>
 
       <Heading id="quota">额度信息怎么读</Heading>
+      <p>支持重置卡的订阅账号会显示下一张可用重置卡距离到期还有多久。悬停可查看每张卡的到期时间；没有已知的未来到期时间时，卡片不显示倒计时。Modern 界面会高亮提示 48 小时内到期的卡。</p>
       <p>
         首次导入后同步额度，获取当前额度和重置时间；
         升级后额度未更新或显示异常，也可主动刷新一次。
