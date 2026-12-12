@@ -115,6 +115,7 @@ export default async function Protocols({ params }: LocalizedPageProps) {
       <p>Vertex AI 沿用服务账号 JSON 与 location 配置，适用于 Gemini 嵌入接口模型，如 gemini-embedding-2。模型名可使用短名、google/ 或 publishers/google/models/ 前缀；不支持数字自定义端点及使用 :predict 的旧式向量模型。多模态输入需使用原生 Gemini 嵌入格式，具体能力仍取决于模型。</p>
       <p><Link href="/docs/clients/codex-voice">Codex 实时语音接入指南 →</Link></p>
       <p>GET /v1/models 携带非空 anthropic-version 请求头时返回 Anthropic 模型列表；否则返回 OpenAI Chat Completions 格式。直接调接口时按客户端协议带上对应请求头。</p>
+      <p>普通 OpenAI 模型列表可返回 context_length（上下文窗口）、max_input_tokens（输入上限）和 max_completion_tokens（输出上限），单位均为 token。每项取当前密钥可用路由目标中最小的目录值；任一目标缺少该项有效值，就省略该字段。自动模型省略这三项。传入非空 client_version 时使用单独的 Codex 模型列表格式。</p>
       <p><Link href="/docs/reference/support-matrix">查看逐渠道协议与 Operation →</Link></p>
 
       <p>原生搜索入口为 POST /v1/alpha/search，使用 openai-responses 协议，支持 CLIProxyAPI、New API 与 GPT-Load 渠道。它不是聊天协议转换，也不意味着任意上游账号都能搜索。</p>
