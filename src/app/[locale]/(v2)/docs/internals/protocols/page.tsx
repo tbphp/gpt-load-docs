@@ -102,7 +102,7 @@ export default async function Protocols({ params }: LocalizedPageProps) {
           及 Gemini 的 <code>countTokens</code>
         </li>
         <li>纯文本重排序：POST /v1/rerank，独立使用 rerank 协议，不支持流式或协议互转。</li>
-        <li>决策接口按渠道使用原生格式。Jev 和 OpenRouter 使用 decisions（POST /v1/systemone），Gemini 使用 gemini-decisions（POST /v1beta/decisions）。两个接口之间不转换请求。</li>
+        <li>决策接口按渠道使用原生格式。Jev 和 OpenRouter 使用 decisions（POST /v1/systemone），Gemini 使用 gemini-decisions（POST /v1beta/decisions）。OpenAI 格式使用 openai-decisions（POST /v1/decisions），可指定模型名或别名，仅支持非流式请求。限制了协议的访问密钥须允许对应协议。三种格式之间不互转。</li>
         <li>Gemini 客户端可用 x-goog-api-key 传入 GPT-Load 访问密钥，并通过 GET /v1beta/models 发现可用模型。已限制协议的密钥须允许 gemini-decisions；未设置协议过滤的密钥沿用原有分组和模型权限。</li>
         <li>语音合成：POST /v1/audio/speech，独立使用 audio-speech 协议，按渠道原生格式处理普通或 SSE 响应，不做协议互转。</li>
         <li>Codex 实时语音：独立使用 codex-live 协议，不是 Responses WebSocket 的另一种文本模式。</li>

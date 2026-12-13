@@ -222,7 +222,7 @@ export default async function SupportMatrix({ params }: LocalizedPageProps) {
       <p>纯文本 Rerank 由 Cohere、SiliconFlow、OpenAI Compatible、New API、GPT-Load 原生支持，入口为 POST /v1/rerank；不支持流式或协议互转，访问密钥需允许 rerank 协议。</p>
       <p>Azure OpenAI 分组通过转换路由支持 POST /v1/embeddings。客户端不要在 URL 中添加查询参数；dimensions 和 encoding_format 放在请求体中。仅部署嵌入模型时，可手动选择 openai-embeddings 验证凭据。</p>
       <p>Gemini 原生嵌入（embedContent／batchEmbedContents）由 Google Gemini、Google Vertex AI、New API、GPT-Load 支持，使用 gemini-embeddings 协议。表中的 Google Gemini 与 Google Vertex AI OpenAI Embeddings 为文本转换，不接受 token ID 输入；Vertex 不支持数字自定义端点或旧式 :predict 向量模型。</p>
-      <p>Jev 与 OpenRouter 原生支持 decisions。只有 Gemini 渠道原生支持 gemini-decisions，可创建决策并探测凭据。Codex 订阅渠道支持 codex-live 实时语音。Jev 与 Cohere 没有对话路由。</p>
+      <p>OpenAI 和 OpenAI Compatible 原生支持 openai-decisions。Azure OpenAI 通过转换路由支持该协议，默认用 Chat 验证凭据；仅部署决策模型时，手动选择 openai-decisions 验证。Jev 与 OpenRouter 原生支持 decisions。只有 Gemini 渠道原生支持 gemini-decisions，可创建决策并探测凭据。Codex 订阅渠道支持 codex-live 实时语音。Jev 与 Cohere 没有对话路由。</p>
       <p>OpenAI、OpenRouter 与 Mistral 原生支持 POST /v1/audio/speech，访问密钥需允许独立的 audio-speech 协议。OpenAI 的 stream_format=sse 与 Mistral 的 stream=true 支持原生 SSE，OpenRouter 仅支持普通响应；不做协议互转，也不提供语音凭据探测。其他渠道当前未声明该路由。</p>
       <p>Mistral 渠道原生支持 OCR、FIM 补全、音频转写、文本与聊天审核、分类、音色管理和 WebSocket 实时转写，访问密钥需允许独立的 mistral 协议。Chat Completions 与 Embeddings 仍使用 OpenAI 兼容协议。</p>
       <p>模型发现指管理端使用凭据发现上游模型；数据面的模型列表返回当前 AccessKey 可见的已配置模型，不会实时查询上游。</p>
