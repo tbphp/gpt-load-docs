@@ -251,7 +251,7 @@ export default async function Groups({ params }: LocalizedPageProps) {
         各参数分别调什么、什么场景下该改，见{" "}
         <Link href="/docs/settings">运行时设置</Link>。
       </p>
-      <p>「参数覆盖规则」可按客户端协议和模型匹配，模型支持精确匹配或末尾 * 前缀匹配。 命中的规则依次执行，每条先删除指定 JSON 路径，再合并设置；后面的规则覆盖前面的值。 对象递归合并，直接设置数组值时整体替换，null 是普通值。</p>
+      <p>「参数覆盖规则」按客户端协议和模型名匹配。match.model 区分大小写：gpt-6.2-sol 精确匹配，gpt-* 匹配前缀，*sol 匹配后缀，*sol* 匹配包含 sol 的名称。星号只能出现在首尾，各限一个。要匹配所有模型，省略 match.model。命中的规则依次执行，每条先删除指定 JSON 路径，再合并设置；后面的规则覆盖前面的值。 对象递归合并，直接设置数组值时整体替换，null 是普通值。</p>
       <p>对数组内的对象，可在 set 中用 * 逐项设置字段，在 remove 路径中用 * 逐项删除字段；只遍历已有元素，保留其他字段及数组顺序，不删除数组元素，也不支持数字索引。例如移除每条消息的 reasoning_content：</p>
       <CodeBlock caption="参数覆盖：逐项删除字段">{`[{"remove":["/messages/*/reasoning_content"]}]`}</CodeBlock>
       <p>
