@@ -174,7 +174,7 @@ export default async function Protocols({ params }: LocalizedPageProps) {
       </Notice>
       <p>转换或无状态响应、明确 store:false 的新响应不会登记；网关外创建或归属记录已过期、淘汰、未恢复的 ID 会在本地拒绝。只有正常停机成功保存后才能恢复绑定，不保证异常退出后的恢复。</p>
       <p>查询、输入项列表、删除、取消和资源子路径都要求使用创建响应时的同一访问密钥，并固定到记录的原凭据；仍需满足当前权限、渠道能力和凭据健康状态，不会因失败换号。未知或非本密钥拥有的 ID 统一返回本地 404 response_resource_not_found，不请求上游。</p>
-      <p>conversation 与其他非响应 ID 引用仍不保证回到原凭据；可用单凭据分组，或确认上游支持共享。中转渠道只保证回到原下一跳。POST 创建、compact 与 input_tokens 保持各自原有的行为。</p>
+      <p>conversation 与其他非响应 ID 引用仍不保证回到原凭据；可用单凭据分组，或确认上游支持共享。中转渠道只保证回到原下一跳。创建响应、compact 和 input_tokens 请求携带非空 previous_response_id 时，都须使用原访问密钥和原凭据。字段名必须全小写，否则返回 400 invalid_protocol_request。compact 和 input_tokens 的结果不会建立新绑定。</p>
       <p>GET /v1/responses 支持原生 WebSocket，当前适用于 OpenAI、Codex、xAI、GPT-Load、CLIProxyAPI、Sub2API。连接固定上游 Session，Codex 仅支持原连接内续接；不提供 WS→HTTP 转换，也不保证重连恢复上下文。开关见运行时设置。</p>
       <p>Codex WebSocket 支持在生成期间发送 response.interrupt，携带同一连接中当前响应的 response_id；网关在原上游连接立即转发，中断确认后可用 previous_response_id 续接。已结束响应的迟到或重复中断会被忽略，不会影响下一轮。若上游以 response.incomplete 返回中断且没有输出、output_tokens 为 0，连接仍会关闭，不能续接。</p>
       <p>

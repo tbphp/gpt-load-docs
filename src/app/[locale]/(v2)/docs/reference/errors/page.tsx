@@ -87,6 +87,7 @@ const DATA_PLANE_ERRORS: ErrorRow[] = [
   ["protocol_endpoint_not_found", "404", "请求路径不属于已启用的数据面端点", "核对基础 URL、协议和路径"],
   ["method_not_allowed", "405", "端点存在，但 HTTP 方法不受支持", "使用该端点声明的方法"],
   ["invalid_protocol_request", "400", "请求体或协议字段无法解析", "按客户端协议修正请求"],
+  ["response_binding_not_found", "400", "previous_response_id 未知、属于其他访问密钥或绑定已失效", "使用创建响应时的访问密钥，并确认本网关的归属绑定仍有效"],
   ["response_resource_not_found", "404", "响应资源未知、属于其他访问密钥，或归属记录已失效", "使用创建响应时的访问密钥，并确认本网关的归属绑定仍有效"],
   ["model_required_by_filter", "400", "访问密钥限制了模型，但请求没有模型名", "指定模型或移除模型过滤"],
   ["advisor_model_unavailable", "400", "分组未提供 advisor 模型，或其对外名称未通过访问密钥过滤", "核对 tools[].model 的上游模型 ID、分组模型与密钥过滤"],
@@ -379,6 +380,7 @@ export default async function ErrorsReference({ params }: LocalizedPageProps) {
       <p>
         下表只列请求日志额外使用的归一化码。与数据面固定错误同名的码以上一节为准，不重复列出。
       </p>
+      <p>经 Bifrost 转换的 Gemini 非流式请求中，首个候选以 MALFORMED_FUNCTION_CALL 或 MALFORMED_RESPONSE 结束时，该次尝试按上游 502 错误处理。能否重试取决于请求是否可安全重放和当前错误规则。</p>
       <p>Codex 流式响应的 response.incomplete 会保留为 incomplete 日志状态，包括转换为 Chat Completions、Anthropic 和 Gemini 的响应。HTTP 200 不代表生成完整结束；已收到的内容与用量照常保留，即使没有内容，也不会仅因空响应而重试。</p>
       <div className="tbl-wrap">
         <table className="tbl">
