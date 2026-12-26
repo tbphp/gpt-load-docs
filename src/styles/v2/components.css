@@ -212,6 +212,8 @@
 .spon-grid:has(> :only-child) .spon-body { padding: 22px 26px 20px; }
 /* 恰好三家时维持一行三等分，避免第二行落单留出空格 */
 .spon-grid:has(> .spon:first-child + .spon + .spon:last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* 双列网格最后一行只有一家时填满整行，保留普通卡片的 Logo 尺寸。 */
+.spon-grid > .spon:nth-child(2n + 5):last-child { grid-column: 1 / -1; }
 .spon.spon-featured { grid-column: 1 / -1; grid-template-columns: 232px 1fr; }
 .spon-featured .spon-logo { padding: 12px 24px; }
 .spon-featured .spon-body { padding: 11px 20px 10px; }
@@ -255,6 +257,7 @@
 .spon-full-copy .spon-body h3 { white-space: normal; overflow: visible; }
 .spon-full-copy .spon-body p {
   height: auto; display: block; overflow: visible; -webkit-line-clamp: unset; line-clamp: none;
+  white-space: pre-line;
 }
 .spon.spon-full-copy .spon-cta { white-space: normal; overflow-wrap: anywhere; font-weight: 600; }
 
