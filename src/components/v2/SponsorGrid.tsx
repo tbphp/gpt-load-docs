@@ -29,20 +29,20 @@ const SPONSORS = [
     height: 240,
   },
   {
-    id: "apimart",
-    name: "APIMart",
-    logo: "/v2/sponsor-apimart.png",
-    url: "https://go.apimart.ai/gh-gpt-load",
-    width: 900,
-    height: 300,
-  },
-  {
     id: "apihot",
     name: "APIHot",
     logo: "/v2/sponsor-apihot.jpg",
     url: "https://apihot.ai/r/oqoshr8Ce7CC1KfA",
     width: 1356,
     height: 1160,
+  },
+  {
+    id: "apimart",
+    name: "APIMart",
+    logo: "/v2/sponsor-apimart.png",
+    url: "https://go.apimart.ai/gh-gpt-load",
+    width: 900,
+    height: 300,
   },
 ] as const;
 
