@@ -29,14 +29,6 @@ const SPONSORS = [
     height: 240,
   },
   {
-    id: "apihot",
-    name: "APIHot",
-    logo: "/v2/sponsor-apihot.jpg",
-    url: "https://apihot.ai/r/oqoshr8Ce7CC1KfA",
-    width: 1356,
-    height: 1160,
-  },
-  {
     id: "apimart",
     name: "APIMart",
     logo: "/v2/sponsor-apimart.png",
@@ -59,14 +51,13 @@ export default function SponsorGrid({ copy, apimartDescription, apimartAction, s
     fenno: { title: copy.fennoTitle, description: copy.fennoDescription, action: copy.fennoAction },
     ofoxai: { title: copy.ofoxaiTitle, description: copy.ofoxaiDescription, action: copy.ofoxaiAction },
     apimart: { title: "APIMart", description: apimartDescription, action: apimartAction },
-    apihot: { title: copy.apihotTitle, description: copy.apihotDescription, action: copy.apihotAction },
   };
 
   return (
     <div className="spon-grid" style={style}>
       {SPONSORS.map((sponsor) => {
         const content = sponsorCopy[sponsor.id];
-        const fullCopy = sponsor.id === "qiniu" || sponsor.id === "fenno" || sponsor.id === "apihot";
+        const fullCopy = sponsor.id === "qiniu" || sponsor.id === "fenno";
         return (
           <a
             className={fullCopy ? "spon spon-full-copy" : "spon"}
