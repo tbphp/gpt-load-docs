@@ -21,14 +21,6 @@ const SPONSORS = [
     height: 266,
   },
   {
-    id: "ofoxai",
-    name: "OfoxAI",
-    logo: "/v2/sponsor-ofoxai.svg",
-    url: "https://ofox.ai/?utm_source=github&utm_medium=sponsorship&utm_content=gpt_load",
-    width: 620,
-    height: 240,
-  },
-  {
     id: "apimart",
     name: "APIMart",
     logo: "/v2/sponsor-apimart.png",
@@ -49,7 +41,6 @@ export default function SponsorGrid({ copy, apimartDescription, apimartAction, s
   const sponsorCopy = {
     qiniu: { title: copy.qiniuTitle, description: copy.qiniuDescription, action: copy.qiniuAction },
     fenno: { title: copy.fennoTitle, description: copy.fennoDescription, action: copy.fennoAction },
-    ofoxai: { title: copy.ofoxaiTitle, description: copy.ofoxaiDescription, action: copy.ofoxaiAction },
     apimart: { title: "APIMart", description: apimartDescription, action: apimartAction },
   };
 
@@ -64,7 +55,7 @@ export default function SponsorGrid({ copy, apimartDescription, apimartAction, s
             key={sponsor.id}
             href={sponsor.url}
             target="_blank"
-            rel={sponsor.id === "ofoxai" ? "noopener noreferrer" : "sponsored noopener noreferrer"}
+            rel="sponsored noopener noreferrer"
           >
             <span className="spon-logo">
               <Image src={sponsor.logo} alt={sponsor.name} width={sponsor.width} height={sponsor.height} />
